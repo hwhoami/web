@@ -33,7 +33,7 @@ Selamat ulang tahun. Semoga hidup selalu punya banyak hal baik untuk diberikan k
       "jadi keluarga dari jarak yang panjang",
       "Kenangan manis yang tersimpan rapi selamanya"
     ],
-    trackTitle: "twin",
+    trackTitle: "Happy Birthday",
     trackArtist: "JENNIE (BLACKPINK) · Album Ruby (2025)"
   };
 
@@ -645,7 +645,7 @@ Percayalah sedikit lebih banyak pada dirimu sendiri. Ada banyak hal baik yang ma
       micSource = ctxAudio.createMediaStreamSource(micStream);
       const analyser = ctxAudio.createAnalyser();
       analyser.fftSize = 1024;
-      analyser.smoothingTimeConstant = 0.3;
+      analyser.smoothingTimeConstant = 0.25;
       micSource.connect(analyser);
 
       const freqData = new Uint8Array(analyser.frequencyBinCount);
@@ -664,12 +664,12 @@ Percayalah sedikit lebih banyak pada dirimu sendiri. Ada banyak hal baik yang ma
       let blowThreshold = 24;
       let smoothedEnergy = 0;
       let blowHoldMs = 0;
-      const requiredHoldMs = 340;
+      const requiredHoldMs = 280;
 
       micBtnLabel.textContent = "Hentikan Mikrofon";
       micMeter.hidden = false;
       micMeterFill.style.width = "0%";
-      micStatus.textContent = "Kalibrasi suara sekitar—diam sebentar, lalu tiup ke mikrofon.";
+      micStatus.textContent = "Kalibrasi suara sekitar—diam sebentar, lalu tiup pelan dari dekat mikrofon.";
 
       const checkVolume = (now) => {
         if (!micStream) return;
@@ -696,7 +696,7 @@ Percayalah sedikit lebih banyak pada dirimu sendiri. Ada banyak hal baik yang ma
         const rmsScaled = Math.sqrt(sqSum / timeData.length) * 255;
 
         const rawEnergy = lowAvg * 0.4 + rmsScaled * 0.6;
-        smoothedEnergy = smoothedEnergy * 0.55 + rawEnergy * 0.45;
+        smoothedEnergy = smoothedEnergy * 0.4 + rawEnergy * 0.6;
 
         if (elapsed < warmupMs) {
           micRaf = requestAnimationFrame(checkVolume);
@@ -716,8 +716,8 @@ Percayalah sedikit lebih banyak pada dirimu sendiri. Ada banyak hal baik yang ma
           baseline = sortedSamples.length
             ? sortedSamples[Math.floor(sortedSamples.length / 2)]
             : 0;
-          blowThreshold = baseline + Math.max(12, baseline * 0.55, 22 - baseline);
-          micStatus.textContent = "Siap! Tiup terus ke arah mikrofon untuk memadamkan lilin.";
+          blowThreshold = baseline + Math.max(8, baseline * 0.35, 14 - baseline);
+          micStatus.textContent = "Siap! Tiup pelan dari dekat mikrofon hingga lilin padam.";
         }
 
         const ratio = Math.min(
@@ -741,9 +741,9 @@ Percayalah sedikit lebih banyak pada dirimu sendiri. Ada banyak hal baik yang ma
         } else {
           blowHoldMs = Math.max(0, blowHoldMs - dt * 1.4);
           if (!isNearBlow) {
-            micStatus.textContent = "Siap! Tiup terus ke arah mikrofon untuk memadamkan lilin.";
+            micStatus.textContent = "Siap! Tiup pelan dari dekat mikrofon hingga lilin padam.";
           } else {
-            micStatus.textContent = "Suara terdeteksi—tiup sedikit lebih dekat atau kuat.";
+            micStatus.textContent = "Suara terdeteksi—tiup pelan sedikit lebih dekat ke mikrofon.";
           }
         }
 
