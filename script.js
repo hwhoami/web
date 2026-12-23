@@ -234,7 +234,7 @@ Percayalah sedikit lebih banyak pada dirimu sendiri. Ada banyak hal baik yang ma
       if (el) el.textContent = cap || DEFAULT_DATA.captions[idx];
     });
 
-    document.title = `twin — Selamat Ulang Tahun, ${recipient}`;
+    document.title = "Happy Birthday — " + recipient;
 
     typewriterToken += 1;
     const currentToken = typewriterToken;
