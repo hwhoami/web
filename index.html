@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>twin — Surat Ulang Tahun Spesial</title>
+  <meta name="description" content="Surat ucapan ulang tahun">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+    <div class="dot-pattern"></div>
+    <canvas id="ambient-canvas"></canvas>
+  </div>
+
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sky Lanterns Layer -->
+  <div id="lantern-layer" class="lantern-layer" aria-hidden="true"></div>
+
+  <!-- Celebration Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Quick Controls -->
+  <nav class="floating-controls" aria-label="Kontrol surat">
+    <button id="btn-candlelight" class="icon-btn" type="button" title="Ubah suasana Ruby Blush atau Malam Velvet" aria-label="Aktifkan mode malam velvet" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <span class="btn-label">Velvet</span>
+    </button>
+
+    <button id="btn-music" class="icon-btn" type="button" title="Putar twin — JENNIE" aria-label="Putar twin — JENNIE" aria-pressed="false" hidden>
+      <svg class="icon-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <span class="eq-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span class="btn-label">twin</span>
+      <svg class="music-sparkle" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="m8 1 1.65 5.35L15 8l-5.35 1.65L8 15l-1.65-5.35L1 8l5.35-1.65L8 1Z"></path>
+      </svg>
+    </button>
+
+  </nav>
+
+  <!-- Sticky Chapter Navigation (shown after envelope opens) -->
+  <nav id="chapter-nav" class="chapter-nav" aria-label="Navigasi bagian surat" hidden>
+    <a href="#section-soundtrack">twin</a>
+    <a href="#section-letter">Surat</a>
+    <a href="#section-memories">Kenangan</a>
+    <a href="#section-open-when">Catatan</a>
+    <a href="#section-cake">Kue</a>
+    <a href="#section-lantern">Lampion</a>
+  </nav>
+
+  <main class="page-wrapper">
+    <!-- STAGE 1: ENVELOPE INTRO -->
+    <section id="envelope-stage" class="envelope-stage" aria-label="Amplop surat ulang tahun tema twin">
+      <div class="intro-header">
+        <p class="eyebrow">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4 5.7 20.8 8 13.6 2 9.2h7.6L12 2z"/></svg>
+          Surat Ucapan Ulang Tahun 
+        </p>
+        <h1 class="hero-title">Happy Birthday</h1>
+        <p class="hero-subtitle" id="envelope-recipient-preview">Kaluna</p>
+        <p class="hero-date-chip" id="envelope-date-preview">24 Desember 2026</p>
+      </div>
+
+      <div class="envelope-scene">
+        <div class="envelope-glow" aria-hidden="true"></div>
+        <button id="envelope-btn" class="envelope" type="button" aria-label="Buka amplop surat ulang tahun">
+          <span class="envelope-back" aria-hidden="true"></span>
+          <span class="envelope-letter-peek" aria-hidden="true">
+            <span class="peek-badge">Track 15 · Ruby</span>
+            <span class="peek-line peek-title">untuk Kaluna</span>
+            <span class="peek-line"></span>
+            <span class="peek-line short"></span>
+          </span>
+          <span class="envelope-front" aria-hidden="true"></span>
+          <span class="envelope-flap" aria-hidden="true"></span>
+          <span class="wax-seal" aria-hidden="true">
+            <span class="wax-ring"></span>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="intro-footer">
+        <button class="tap-hint" id="tap-hint" type="button">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          klik suratnya yaa kaa
+        </button>
+        <p class="intro-tip"><strong>Apaan Bae Community</strong></p>
+      </div>
+    </section>
+
+    <!-- STAGE 2: FULL KEEPSAKE EXPERIENCE -->
+    <div id="letter-stage" class="letter-stage" hidden>
+
+      <!-- HERO BANNER -->
+      <header class="stage-banner">
+        <span class="banner-eyebrow">Ruby · Final Track · A Diary Letter</span>
+        <h2 class="banner-title">Selamat Bertambah Usia, <span id="banner-recipient">Kaluna</span></h2>
+        <p class="banner-subtitle">Sebuah catatan bernuansa <em>“twin”</em> oleh JENNIE — hangat, pelan, dan penuh kenangan yang ingin selalu kusimpan bersamamu.</p>
+      </header>
+
+      <!-- 0. SOUNDTRACK CARD: twin - JENNIE -->
+      <section id="section-soundtrack" class="soundtrack-section reveal-block" aria-labelledby="track-heading">
+        <div class="soundtrack-card">
+          <div class="track-artwork-wrap">
+            <img class="track-artwork" id="track-artwork" src="images.jpg" alt="Sampul soundtrack JENNIE">
+          </div>
+
+          <div class="track-info">
+            <span class="track-kicker">Soundtrack Surat Ini</span>
+            <h3 id="track-heading" class="track-title">twin</h3>
+            <p class="track-artist">JENNIE (BLACKPINK) · Album <em>Ruby</em> (2025)</p>
+            <p class="track-note">Lagu penutup paling lembut dan personal — tentang seseorang yang terasa seperti cerminan jiwa sendiri, kenangan lama yang tetap hangat, dan harapan agar ikatan itu tak pernah benar-benar pudar.</p>
+
+            <div class="track-actions">
+              <button id="btn-toggle-player" class="btn btn-primary" type="button" aria-pressed="false">
+                <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                <span id="player-btn-label">Putar Lagu</span>
+              </button>
+            </div>
+
+            <div class="track-controls" aria-label="Kontrol audio">
+              <div class="track-timeline">
+                <output id="track-current-time">0:00</output>
+                <input id="track-seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Posisi lagu" disabled>
+                <output id="track-duration">0:00</output>
+              </div>
+              <label class="track-volume">
+                <span>Volume</span>
+                <input id="track-volume" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Volume lagu">
+                <output id="track-volume-value" for="track-volume">50%</output>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <audio id="track-audio" preload="metadata">
+          <source src="JENNIE - twin (Official Lyric Video).mp3" type="audio/mpeg">
+        </audio>
+        <p id="track-audio-status" class="track-audio-status" aria-live="polite">Lagu akan diputar saat surat dibuka.</p>
+      </section>
+
+      <!-- 1. MAIN DIARY LETTER -->
+      <section id="section-letter" class="reveal-block" aria-label="Surat ulang tahun utama">
+        <article class="letter-card">
+          <div class="paper-border-frame" aria-hidden="true"></div>
+
+          <!-- Corner botanical flourishes -->
+          <svg class="corner-flourish corner-tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <path d="M8 72C8 36 28 16 72 8" stroke="#991B1B" stroke-width="1.3" stroke-linecap="round" opacity="0.32"/>
+            <path d="M18 46C24 38 30 34 38 34C34 44 28 48 18 46Z" fill="#B91C1C" opacity="0.28"/>
+            <path d="M36 26C38 18 44 12 52 10C50 20 44 26 36 26Z" fill="#D4A373" opacity="0.45"/>
+            <circle cx="22" cy="22" r="4" fill="#991B1B" opacity="0.38"/>
+          </svg>
+          <svg class="corner-flourish corner-br" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <path d="M8 72C8 36 28 16 72 8" stroke="#991B1B" stroke-width="1.3" stroke-linecap="round" opacity="0.32"/>
+            <path d="M18 46C24 38 30 34 38 34C34 44 28 48 18 46Z" fill="#B91C1C" opacity="0.28"/>
+            <path d="M36 26C38 18 44 12 52 10C50 20 44 26 36 26Z" fill="#D4A373" opacity="0.45"/>
+            <circle cx="22" cy="22" r="4" fill="#991B1B" opacity="0.38"/>
+          </svg>
+
+          <!-- Stamp & Date Header -->
+          <header class="letter-header">
+            <div class="letter-meta">
+              <span class="meta-badge" id="letter-age-badge">Track 15 · Ruby</span>
+              <time class="letter-date" id="letter-date">24 Desember 2026</time>
+            </div>
+
+            <div class="stamp-cluster" aria-hidden="true">
+              <div class="postmark">
+                <span>RUBY</span>
+                <strong>TWIN</strong>
+                <span id="postmark-year">2026</span>
+              </div>
+              <div class="postage-stamp">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <circle cx="20" cy="20" r="15" fill="#F3D5B5" opacity="0.48"/>
+                  <path d="M20 7L22.9 15.1L31.4 15.5L24.7 20.8L27 29.1L20 24.3L13 29.1L15.3 20.8L8.6 15.5L17.1 15.1L20 7Z" fill="#991B1B"/>
+                </svg>
+              </div>
+            </div>
+          </header>
+
+          <!-- Letter Body -->
+          <div class="letter-body">
+            <div class="salutation-row">
+              <h2 class="salutation" id="letter-salutation">Kaluna</h2>
+              <button id="btn-typewriter" class="mini-pill-btn" type="button" title="Putar ulang animasi tulisan bertahap">
+                Baca Perlahan
+              </button>
+            </div>
+
+            <div id="letter-paragraphs" class="paragraphs">
+              <!-- Rendered safely via JS -->
+            </div>
+
+            <blockquote class="highlight-quote" id="letter-quote">
+              “Seperti lagu terakhir di sebuah album yang paling jujur — beberapa orang bukan sekadar teman, melainkan cermin hangat dan rumah yang selalu ingin kita tuju lagi saat dunia terasa terlalu bising.”
+            </blockquote>
+
+            <div class="letter-signature-row">
+              <div class="love-stamp-area">
+                <button id="btn-send-heart" class="heart-stamp-btn" type="button">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                  <span id="heart-stamp-label">Kirim Hangat</span>
+                </button>
+                <span class="heart-counter" id="heart-counter" aria-live="polite">0 tanda hangat</span>
+              </div>
+
+              <div class="letter-signature">
+                <p class="closing-line">Selalu ada di sudut doamu,</p>
+                <p class="sender-name" id="letter-sender">Apaan Bae Community</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Letter Actions -->
+          <footer class="letter-actions">
+            <button id="btn-confetti" class="btn btn-primary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5.8 11.3 2 22l10.7-3.79"></path>
+                <path d="M4 3h.01M22 8h.01M15 2h.01M22 20h.01"></path>
+                <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"></path>
+                <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"></path>
+              </svg>
+              Tabur Kelopak Ruby
+            </button>
+
+            <button id="btn-close-letter" class="btn btn-secondary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              Tutup Amplop
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- 2. THREE WARM WISHES -->
+      <section class="wishes-section reveal-block" aria-labelledby="wishes-heading">
+        <div class="section-heading">
+          <span class="section-kicker">Doa Terbaik</span>
+          <h3 id="wishes-heading">Tiga Harapan Lembut Untukmu</h3>
+        </div>
+
+        <div class="wishes-grid">
+          <div class="wish-card">
+            <div class="wish-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+            </div>
+            <h4>Tenang Seperti Akustik</h4>
+            <p id="wish-1">Semoga hatimu selalu punya jeda untuk bernapas lega, jauh dari rasa cemas yang tak perlu, dan selalu merasa cukup.</p>
+          </div>
+
+          <div class="wish-card">
+            <div class="wish-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
+              </svg>
+            </div>
+            <h4>Tumbuh Tanpa Kehilangan</h4>
+            <p id="wish-2">Semoga setiap mimpi besar yang kamu kejar berjalan indah, tanpa membuatmu kehilangan kehangatan dirimu yang asli.</p>
+          </div>
+
+          <div class="wish-card">
+            <div class="wish-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+              </svg>
+            </div>
+            <h4>Selalu Punya Rumah</h4>
+            <p id="wish-3">Semoga sejauh apa pun waktu membawa kita masing-masing, akan selalu ada jalan lembut untuk kembali bercerita.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. POLAROID MEMORY GALLERY -->
+      <section id="section-memories" class="memories-section reveal-block" aria-labelledby="memories-heading">
+        <div class="section-heading">
+          <span class="section-kicker">Bingkai Nostalgia</span>
+          <h3 id="memories-heading">Potret Kecil &amp; Kenangan yang Disimpan</h3>
+          <p class="section-desc">Seperti halaman jurnal larut malam yang penuh kenangan berharga.</p>
+        </div>
+
+        <div class="polaroid-grid" id="polaroid-grid">
+          <figure class="polaroid tilt-left" data-slot="0">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="polaroid-frame">
+              <div class="polaroid-art">
+                <img src="WhatsApp_Image_2026-12-23_at_4.27.31_PM.jpeg" alt="Kenangan bersama teman-teman di taman saat malam" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <figcaption>
+              <span class="polaroid-caption" id="cap-0">jaman jaman rp yang penuh warna</span>
+              <span class="polaroid-tag">Gakuran · 01</span>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid tilt-center" data-slot="1">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="polaroid-frame">
+              <div class="polaroid-art">
+                <img src="WhatsApp_Image_2026-12-23_at_4.27.32_PM.jpeg" alt="Foto kenangan bersama teman-teman di depan gerbang" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <figcaption>
+              <span class="polaroid-caption" id="cap-1">jadi keluarga dari jarak yang jauh</span>
+              <span class="polaroid-tag">Gakuran · 02</span>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid tilt-right" data-slot="2">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="polaroid-frame">
+              <div class="polaroid-art">
+                <img src="WhatsApp_Image_2026-12-23_at_4.27.32_PM_1.jpeg" alt="Foto bersama di bawah pohon sakura" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <figcaption>
+              <span class="polaroid-caption" id="cap-2">Kenangan manis yang tersimpan rapi selamanya</span>
+              <span class="polaroid-tag">Gunung Gampang · 03</span>
+            </figcaption>
+          </figure>
+        </div>
+
+      </section>
+
+      <!-- 4. OPEN-WHEN MINI ENVELOPES -->
+      <section id="section-open-when" class="open-when-section reveal-block" aria-labelledby="open-when-heading">
+        <div class="section-heading">
+          <span class="section-kicker">Diary Kecil Untuk Nanti</span>
+          <h3 id="open-when-heading">Buka Saat Kamu Membutuhkannya</h3>
+          <p class="section-desc">Tiga catatan rahasia kecil yang bisa kamu buka kapan pun ketika hatimu ingin ditemani.</p>
+        </div>
+
+        <div class="mini-envelopes-grid">
+          <button class="mini-env-card" type="button" data-note="0">
+            <span class="mini-env-flap" aria-hidden="true"></span>
+            <span class="mini-env-seal" aria-hidden="true">1</span>
+            <span class="mini-env-label">Buka saat kamu</span>
+            <strong class="mini-env-title">Sedang merasa lelah</strong>
+            <span class="mini-env-cta">Klik untuk membuka</span>
+          </button>
+
+          <button class="mini-env-card" type="button" data-note="1">
+            <span class="mini-env-flap" aria-hidden="true"></span>
+            <span class="mini-env-seal" aria-hidden="true">2</span>
+            <span class="mini-env-label">Buka saat kamu</span>
+            <strong class="mini-env-title">Butuh alasan tersenyum</strong>
+            <span class="mini-env-cta">Klik untuk membuka</span>
+          </button>
+
+          <button class="mini-env-card" type="button" data-note="2">
+            <span class="mini-env-flap" aria-hidden="true"></span>
+            <span class="mini-env-seal" aria-hidden="true">3</span>
+            <span class="mini-env-label">Buka saat kamu</span>
+            <strong class="mini-env-title">Ragu pada dirimu</strong>
+            <span class="mini-env-cta">Klik untuk membuka</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. RUBY VELVET CAKE & CANDLE WISH -->
+      <section id="section-cake" class="cake-section reveal-block" aria-labelledby="cake-heading">
+        <div class="cake-card">
+          <span class="section-kicker">Momen Tiup Lilin</span>
+          <h3 id="cake-heading">Pejamkan Mata &amp; Buat Permohonan</h3>
+          <p class="cake-instruction" id="cake-instruction">Aktifkan mikrofon, lalu tiup ke arahnya hingga semua lilin padam.</p>
+
+          <div class="cake-wrapper">
+            <div class="candle-halo" id="candle-halo" aria-hidden="true"></div>
+
+            <div class="candles-row" aria-hidden="true">
+              <div class="candle" data-candle="0">
+                <span class="flame" aria-hidden="true"></span>
+                <span class="smoke" aria-hidden="true"></span>
+                <span class="wick" aria-hidden="true"></span>
+                <span class="wax" aria-hidden="true"></span>
+              </div>
+              <div class="candle" data-candle="1">
+                <span class="flame" aria-hidden="true"></span>
+                <span class="smoke" aria-hidden="true"></span>
+                <span class="wick" aria-hidden="true"></span>
+                <span class="wax wax-tall" aria-hidden="true"></span>
+              </div>
+              <div class="candle" data-candle="2">
+                <span class="flame" aria-hidden="true"></span>
+                <span class="smoke" aria-hidden="true"></span>
+                <span class="wick" aria-hidden="true"></span>
+                <span class="wax" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <!-- Layered Ruby Velvet Cake -->
+            <div class="cake" aria-hidden="true">
+              <div class="ruby-cherry"></div>
+              <div class="cake-tier-top">
+                <div class="icing-drip"></div>
+                <span class="sprinkle sp-1"></span>
+                <span class="sprinkle sp-2"></span>
+                <span class="sprinkle sp-3"></span>
+                <span class="sprinkle sp-4"></span>
+              </div>
+              <div class="cake-tier-bottom">
+                <div class="cake-stripe"></div>
+                <div class="icing-drip icing-drip-lg"></div>
+                <span class="sprinkle sp-5"></span>
+                <span class="sprinkle sp-6"></span>
+                <span class="sprinkle sp-7"></span>
+              </div>
+              <div class="cake-plate"></div>
+            </div>
+          </div>
+
+          <div class="wish-reveal" id="wish-reveal" hidden aria-live="polite">
+            <p class="wish-reveal-title">Lilin sudah padam!</p>
+            <p class="wish-reveal-text" id="secret-wish-text">Semoga permohonan yang kamu bisikkan malam ini perlahan menemukan jalannya — dan kita tetap saling menemukan di setiap babak baru.</p>
+          </div>
+
+          <div class="cake-actions">
+            <button id="btn-mic-blow" class="btn btn-secondary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+              </svg>
+              <span id="mic-btn-label">Aktifkan Mikrofon</span>
+            </button>
+            <button id="btn-relight" class="btn btn-secondary" type="button" hidden>Nyalakan Lagi</button>
+          </div>
+          <p id="mic-status" class="mic-status" aria-live="polite"></p>
+          <div id="mic-meter" class="mic-meter" hidden aria-hidden="true">
+            <span id="mic-meter-fill" class="mic-meter-fill"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SKY LANTERN WISH FINALE -->
+      <section id="section-lantern" class="lantern-section reveal-block" aria-labelledby="lantern-heading">
+        <div class="lantern-card">
+          <div class="lantern-icon-preview" aria-hidden="true">
+            <svg viewBox="0 0 64 80" fill="none">
+              <ellipse cx="32" cy="36" rx="26" ry="30" fill="#E11D48" opacity="0.24"/>
+              <path d="M18 18C18 10 46 10 46 18L42 54H22L18 18Z" fill="url(#lanBody)"/>
+              <path d="M23 21H41L38 51H26L23 21Z" fill="#FCEEEB" opacity="0.72"/>
+              <rect x="24" y="53" width="16" height="4" rx="2" fill="#4C0519"/>
+              <circle cx="32" cy="48" r="5" fill="#F3D5B5"/>
+              <defs>
+                <linearGradient id="lanBody" x1="32" y1="10" x2="32" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FDE6DC"/>
+                  <stop offset="1" stop-color="#BE123C"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <span class="section-kicker">Penutup Album</span>
+          <h3 id="lantern-heading">Lepas Lampion Harapanmu</h3>
+          <p class="lantern-desc">Seperti nada terakhir yang menggantung di udara, tuliskan satu harapan terbaikmu untuk tahun yang baru dan terbangkan ke langit ruby.</p>
+
+          <form id="lantern-form" class="lantern-form">
+            <input id="lantern-input" type="text" maxlength="90" placeholder="Misal: Semoga kita selalu saling menemukan di setiap musim...">
+            <button class="btn btn-primary" type="submit">Terbangkan Lampion</button>
+          </form>
+
+          <p class="lantern-log" id="lantern-log" aria-live="polite">Belum ada lampion yang diterbangkan hari ini.</p>
+          <div id="sky-wishes-list" class="sky-wishes-list"></div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>Apaan Bae Community · Terinspirasi dari <em>“twin”</em> — JENNIE (Album <em>Ruby</em>).</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Mini Envelope Note Modal -->
+  <div id="note-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
+    <div class="note-modal-panel">
+      <button id="btn-close-note" class="modal-close" type="button" aria-label="Tutup catatan kecil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="note-kicker" id="note-modal-kicker">Catatan Kecil</span>
+      <h3 id="note-modal-title">Saat Kamu Sedang Lelah</h3>
+      <p id="note-modal-body" class="note-body"></p>
+      <button id="btn-note-ok" class="btn btn-primary" type="button">Peluk &amp; Simpan</button>
+    </div>
+  </div>
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
