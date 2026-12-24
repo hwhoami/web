@@ -61,7 +61,7 @@ body.mode-candlelight {
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -772,25 +772,6 @@ body.mode-candlelight .hero-subtitle { color: #f3b5bd; }
 
 .reveal-block.is-visible { opacity: 1; transform: translateY(0); }
 
-@keyframes scroll-card-arrive {
-  from { opacity: 0; translate: 0 20px; }
-  to { opacity: 1; translate: 0 0; }
-}
-
-.wishes-section.is-visible .wish-card,
-.memories-section.is-visible .polaroid-frame,
-.open-when-section.is-visible .mini-env-card {
-  animation: scroll-card-arrive 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.wish-card:nth-child(2),
-.polaroid:nth-child(2) .polaroid-frame,
-.mini-env-card:nth-child(2) { animation-delay: 0.12s; }
-
-.wish-card:nth-child(3),
-.polaroid:nth-child(3) .polaroid-frame,
-.mini-env-card:nth-child(3) { animation-delay: 0.24s; }
-
 .stage-banner { text-align: center; max-width: 680px; margin: 0 auto; animation: fade-up 0.75s ease forwards; }
 .intro-header { animation: fade-up 0.75s ease both; }
 
@@ -822,6 +803,8 @@ body.mode-candlelight .banner-eyebrow { color: #f3d5b5; }
 .banner-title span { color: var(--ruby-600); font-style: italic; }
 body.mode-candlelight .banner-title span { color: #f3b5bd; }
 
+.gsap-word { display: inline-block; }
+
 .banner-subtitle { margin: 12px 0 0; font-size: 0.98rem; line-height: 1.65; color: var(--ink-muted); }
 
 /* Section Heading Shared */
@@ -847,36 +830,6 @@ body.mode-candlelight .section-kicker { color: #f3d5b5; }
 }
 
 .section-desc { margin: 8px auto 0; max-width: 520px; font-size: 0.94rem; color: var(--ink-muted); line-height: 1.6; }
-
-@keyframes section-heading-arrive {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.reveal-block.is-visible .section-heading,
-#section-letter.is-visible .letter-header,
-#section-soundtrack.is-visible .track-kicker,
-#section-soundtrack.is-visible .track-title,
-#section-cake.is-visible .cake-card > .section-kicker,
-#section-cake.is-visible .cake-card > h3,
-#section-lantern.is-visible .lantern-card > .section-kicker,
-#section-lantern.is-visible .lantern-card > h3 {
-  animation: section-heading-arrive 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .intro-header,
-  .reveal-block.is-visible .section-heading,
-  #section-letter.is-visible .letter-header,
-  #section-soundtrack.is-visible .track-kicker,
-  #section-soundtrack.is-visible .track-title,
-  #section-cake.is-visible .cake-card > .section-kicker,
-  #section-cake.is-visible .cake-card > h3,
-  #section-lantern.is-visible .lantern-card > .section-kicker,
-  #section-lantern.is-visible .lantern-card > h3 {
-    animation: none;
-  }
-}
 
 /* ===========================
    0. SOUNDTRACK CARD
@@ -1214,9 +1167,7 @@ body.mode-candlelight .btn-secondary:hover { background: rgba(255, 248, 246, 0.2
   padding: 26px 20px;
   text-align: center;
   box-shadow: var(--shadow-soft);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.wish-card:hover { transform: translateY(-5px); border-color: var(--ruby-500); box-shadow: var(--shadow-warm); }
 
 .wish-icon {
   width: 50px; height: 50px; margin: 0 auto 14px;
@@ -1242,12 +1193,11 @@ body.mode-candlelight .btn-secondary:hover { background: rgba(255, 248, 246, 0.2
   border-radius: 6px;
   box-shadow: 0 18px 34px -16px rgba(45, 11, 18, 0.36);
   border: 1px solid rgba(228, 181, 174, 0.52);
-  transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.3s ease;
 }
 .polaroid.tilt-left { transform: rotate(-2.5deg); }
 .polaroid.tilt-center { transform: rotate(1deg) translateY(-6px); }
 .polaroid.tilt-right { transform: rotate(2.5deg); }
-.polaroid:hover { transform: rotate(0deg) translateY(-8px) scale(1.03); box-shadow: 0 26px 46px -16px rgba(45, 11, 18, 0.45); z-index: 4; }
+.polaroid:hover { z-index: 4; }
 
 .tape {
   position: absolute; top: -11px; left: 50%; width: 68px; height: 22px;
@@ -1285,9 +1235,7 @@ body.mode-candlelight .btn-secondary:hover { background: rgba(255, 248, 246, 0.2
   text-align: center; cursor: pointer; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; gap: 6px;
   box-shadow: var(--shadow-soft);
-  transition: transform 0.28s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.28s ease;
 }
-.mini-env-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-warm); }
 .mini-env-card:focus-visible,
 .tap-hint:focus-visible,
 .heart-stamp-btn:focus-visible,

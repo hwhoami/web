@@ -396,6 +396,14 @@ Percayalah sedikit lebih banyak pada dirimu sendiri. Ada banyak hal baik yang ma
   let isOpening = false;
   let revealObserver = null;
 
+  function scrollToTop() {
+    if (window.lenis) {
+      window.lenis.scrollTo(0);
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+  }
+
   function setupScrollReveal() {
     const blocks = Array.from(document.querySelectorAll(".reveal-block"));
     if (prefersReducedMotion || !("IntersectionObserver" in window)) {
@@ -435,7 +443,7 @@ Percayalah sedikit lebih banyak pada dirimu sendiri. Ada banyak hal baik yang ma
       letterStage.hidden = false;
       chapterNav.hidden = false;
       btnMusic.hidden = false;
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollToTop();
       requestAnimationFrame(updateScrollProgress);
       setupScrollReveal();
       launchConfetti(120);
@@ -451,7 +459,7 @@ Percayalah sedikit lebih banyak pada dirimu sendiri. Ada banyak hal baik yang ma
     envelopeBtn.classList.remove("is-opening");
     tapHint.style.opacity = "1";
     envelopeStage.hidden = false;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToTop();
   }
 
   envelopeBtn.addEventListener("click", openEnvelope);
