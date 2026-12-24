@@ -6,7 +6,7 @@
 
   const DEFAULT_DATA = {
     recipient: "Kaluna",
-    badge: "Track 15 · Ruby",
+    badge: "Surat Ulang Tahun",
     date: "24 Desember 2026",
     sender: "Apaan Bae Community",
     message: `Untuk Seseorang yang Berharga,
@@ -25,7 +25,7 @@ Selamat ulang tahun. Semoga hidup selalu punya banyak hal baik untuk diberikan k
 
 "Untuk setiap cerita yang belum selesai, semoga bab berikutnya membawa lebih banyak kebahagiaan daripada yang pernah kamu bayangkan."`,
     quote:
-      "“Seperti lagu terakhir di sebuah album yang paling jujur — beberapa orang bukan sekadar teman, melainkan cermin hangat dan rumah yang selalu ingin kita tuju lagi saat dunia terasa terlalu bising.”",
+      "“Di antara banyak hal baik dalam hidup, semoga kamu selalu ingat bahwa dirimu berharga, disayangi, dan pantas mendapatkan kebahagiaan.”",
     secretWish:
       "Semoga permohonan yang kamu bisikkan malam ini perlahan menemukan jalannya — dan kita tetap saling menemukan di setiap babak baru.",
     captions: [
@@ -33,13 +33,13 @@ Selamat ulang tahun. Semoga hidup selalu punya banyak hal baik untuk diberikan k
       "jadi keluarga dari jarak yang panjang",
       "Kenangan manis yang tersimpan rapi selamanya"
     ],
-    trackTitle: "Happy Birthday",
+    trackTitle: "twin",
     trackArtist: "JENNIE (BLACKPINK) · Album Ruby (2025)"
   };
 
   const OPEN_WHEN_NOTES = [
     {
-      kicker: "Side A · UNTUK HARI YANG BERAT",
+      kicker: "PESAN PENGUAT",
       title: "Saat Kamu Sedang Lelah",
       body: [
         "Untuk kamu yang sedang lelah,",
@@ -56,7 +56,7 @@ Selamat ulang tahun. Semoga hidup selalu punya banyak hal baik untuk diberikan k
       ].join("\n")
     },
     {
-      kicker: "Side B · PENGINGAT KECIL",
+      kicker: "PENGINGAT KECIL",
       title: "Saat kamu ingin tersenyum",
       body:
         `Kalau hari ini belum ada sesuatu yang membuatmu tersenyum, izinkan pesan kecil ini menjadi salah satunya.
@@ -70,7 +70,7 @@ Jangan lupa tersenyum, karena kamu juga layak menikmati hari-hari yang menyenang
 Semoga hari ini memperlakukanmu dengan lebih lembut.`
     },
     {
-      kicker: "Final Track · DOA KEPERCAYAAN",
+      kicker: "DOA UNTUKMU",
       title: "Saat kamu ragu",
       body:
         `Untuk dirimu yang sedang kehilangan kepercayaan diri,
