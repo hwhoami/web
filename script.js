@@ -27,7 +27,7 @@ Selamat ulang tahun. Semoga hidup selalu punya banyak hal baik untuk diberikan k
     quote:
       "“Di antara banyak hal baik dalam hidup, semoga kamu selalu ingat bahwa dirimu berharga, disayangi, dan pantas mendapatkan kebahagiaan.”",
     secretWish:
-      "Semoga permohonan yang kamu bisikkan malam ini perlahan menemukan jalannya — dan kita tetap saling menemukan di setiap babak baru.",
+      "Semoga setiap harapan yang kamu panjatkan perlahan menemukan jalannya — dan kita tetap saling menemukan di setiap babak baru.",
     captions: [
       "jaman jaman rp yang penuh warna",
       "jadi keluarga dari jarak yang panjang",
@@ -234,7 +234,7 @@ Percayalah sedikit lebih banyak pada dirimu sendiri. Ada banyak hal baik yang ma
       if (el) el.textContent = cap || DEFAULT_DATA.captions[idx];
     });
 
-    document.title = "Happy Birthday — " + recipient;
+    document.title = "Selamat Ulang Tahun — " + recipient;
 
     typewriterToken += 1;
     const currentToken = typewriterToken;
