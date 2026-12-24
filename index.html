@@ -508,7 +508,7 @@
 
   <!-- Mini Envelope Note Modal -->
   <div id="note-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
-    <div class="note-modal-panel">
+    <div class="note-modal-panel" data-lenis-prevent>
       <button id="btn-close-note" class="modal-close" type="button" aria-label="Tutup catatan kecil">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -517,7 +517,7 @@
       </button>
       <span class="note-kicker" id="note-modal-kicker">Catatan Kecil</span>
       <h3 id="note-modal-title">Saat Kamu Sedang Lelah</h3>
-      <p id="note-modal-body" class="note-body"></p>
+      <p id="note-modal-body" class="note-body" tabindex="0" aria-label="Isi catatan kecil"></p>
       <button id="btn-note-ok" class="btn btn-primary" type="button">Peluk &amp; Simpan</button>
     </div>
   </div>

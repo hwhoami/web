@@ -413,9 +413,10 @@ body.mode-candlelight .chapter-nav.is-scrolled {
 .page-wrapper {
   position: relative;
   z-index: 2;
-  max-width: 880px;
+  width: 100%;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 40px 20px 72px;
+  padding: 40px clamp(16px, 2.5vw, 28px) 72px;
 }
 
 /* ===========================
@@ -1479,15 +1480,22 @@ body.mode-candlelight .btn-secondary:hover { background: rgba(255, 248, 246, 0.2
   background: rgba(27, 9, 13, 0.6);
   backdrop-filter: blur(6px);
   display: grid; place-items: center; padding: 20px;
+  overscroll-behavior: contain;
 }
 
 .note-modal-panel {
-  position: relative; width: min(440px, 100%);
-  max-height: 90vh; overflow-y: auto;
-  background: #fffcfa; color: #4d1e27;
-  border-radius: var(--radius-lg); border: 2px solid #e4b5ae;
-  padding: 32px 28px 28px; text-align: center;
-  box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.45);
+  position: relative; width: min(460px, 100%);
+  max-height: 90vh; max-height: 90dvh; overflow-y: auto;
+  background:
+    radial-gradient(circle at 50% 0, rgba(243, 213, 181, 0.42), transparent 42%),
+    linear-gradient(145deg, #fffdfa 0%, #fff8f6 100%);
+  color: #4d1e27;
+  border-radius: var(--radius-lg); border: 1px solid #dca69f;
+  padding: 38px 30px 30px; text-align: center;
+  box-shadow: 0 28px 70px -18px rgba(0, 0, 0, 0.52), inset 0 0 0 5px rgba(243, 213, 181, 0.2);
+  overscroll-behavior: contain;
+  scrollbar-color: #b91c34 #f9e6e3;
+  scrollbar-width: thin;
   animation: fade-up 0.3s ease forwards;
 }
 .note-modal-panel .modal-close { position: absolute; top: 14px; right: 14px; }
@@ -1499,7 +1507,23 @@ body.mode-candlelight .btn-secondary:hover { background: rgba(255, 248, 246, 0.2
 }
 .note-modal-panel h3 { margin: 0 0 14px; font-family: var(--font-display); font-size: 1.45rem; color: #2d0b12; }
 .note-modal-panel p { margin: 0 0 22px; font-size: 0.98rem; line-height: 1.78; }
-.note-modal-panel .note-body { white-space: pre-line; }
+.note-modal-panel .note-body {
+  max-height: min(42vh, 340px);
+  overflow-y: auto;
+  padding: 16px 18px;
+  border: 1px solid rgba(212, 163, 115, 0.48);
+  border-radius: 14px;
+  background: rgba(255, 252, 250, 0.82);
+  text-align: left;
+  white-space: pre-line;
+  overscroll-behavior: contain;
+  scrollbar-color: #b91c34 #f9e6e3;
+  scrollbar-width: thin;
+}
+.note-modal-panel .note-body:focus-visible {
+  outline: 2px solid var(--ruby-500);
+  outline-offset: 3px;
+}
 
 .modal-close {
   width: 36px; height: 36px; border-radius: 50%;
@@ -1514,8 +1538,55 @@ body.mode-candlelight .btn-secondary:hover { background: rgba(255, 248, 246, 0.2
    RESPONSIVE
    =========================== */
 @media (max-width: 960px) {
-  .chapter-nav { display: none !important; }
-  .letter-stage { padding-top: 38px; }
+  .chapter-nav {
+    top: auto;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    left: 50%;
+    width: min(calc(100vw - 24px), 720px);
+    justify-content: flex-start;
+    gap: 3px;
+    padding: 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+  }
+  .chapter-nav::-webkit-scrollbar { display: none; }
+  .chapter-nav a { flex: 0 0 auto; padding: 8px 11px; font-size: 0.72rem; }
+  .chapter-nav a:first-child { font-size: 0.82rem; }
+  .chapter-nav.is-scrolled,
+  body.mode-candlelight .chapter-nav.is-scrolled {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .chapter-nav.is-scrolled a,
+  .chapter-nav.is-scrolled a:first-child {
+    color: var(--ruby-800);
+    background: rgba(255, 252, 250, 0.88);
+    border: 1px solid rgba(153, 27, 42, 0.16);
+    box-shadow: 0 4px 12px -6px rgba(45, 11, 18, 0.5);
+    backdrop-filter: blur(8px);
+  }
+  .chapter-nav.is-scrolled a:first-child { font-size: 0.82rem; }
+  .letter-stage { padding-top: 38px; padding-bottom: 76px; }
+  .wishes-grid,
+  .polaroid-grid,
+  .mini-envelopes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .wishes-grid > :last-child:nth-child(odd),
+  .polaroid-grid > :last-child:nth-child(odd),
+  .mini-envelopes-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 420px);
+  }
+
+  .polaroid.tilt-left,
+  .polaroid.tilt-center,
+  .polaroid.tilt-right { transform: rotate(0deg); }
 }
 
 @media (min-width: 961px) {
@@ -1546,13 +1617,22 @@ body.mode-candlelight .btn-secondary:hover { background: rgba(255, 248, 246, 0.2
 
 @media (max-width: 440px) {
   .stamp-cluster { margin-top: 0; align-self: flex-start; }
-  .page-wrapper { padding: 64px 16px 48px; }
+  .page-wrapper { padding: 64px 14px 40px; }
   .envelope-stage { min-height: calc(100vh - 88px); min-height: calc(100svh - 88px); gap: 20px; }
   .hero-title { font-size: clamp(2rem, 10vw, 2.6rem); }
   .letter-stage { gap: 36px; padding-top: 48px; }
   .wishes-grid,
   .polaroid-grid,
   .mini-envelopes-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .wishes-grid > :last-child:nth-child(odd),
+  .polaroid-grid > :last-child:nth-child(odd),
+  .mini-envelopes-grid > :last-child:nth-child(odd) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+  }
+
   .track-artwork { width: 128px; height: 128px; }
   .letter-card { padding: 28px 20px; }
   .letter-signature-row { align-items: flex-start; }
