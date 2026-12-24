@@ -99,6 +99,9 @@ Percayalah sedikit lebih banyak pada dirimu sendiri. Ada banyak hal baik yang ma
   const tapHint = document.getElementById("tap-hint");
   const letterStage = document.getElementById("letter-stage");
   const chapterNav = document.getElementById("chapter-nav");
+  const chapterMenuToggle = document.getElementById("btn-chapter-menu");
+  const chapterNavLinks = document.getElementById("chapter-nav-links");
+  const btnBackTop = document.getElementById("btn-back-top");
   const scrollProgress = document.getElementById("scroll-progress");
 
   const previewRecipientEl = document.getElementById("envelope-recipient-preview");
@@ -425,6 +428,27 @@ Percayalah sedikit lebih banyak pada dirimu sendiri. Ada banyak hal baik yang ma
     blocks.forEach((b) => revealObserver.observe(b));
   }
 
+  function setChapterMenuOpen(isOpen) {
+    chapterMenuToggle.setAttribute("aria-expanded", String(isOpen));
+    chapterNav.classList.toggle("is-menu-open", isOpen);
+  }
+
+  chapterMenuToggle.addEventListener("click", () => {
+    setChapterMenuOpen(chapterMenuToggle.getAttribute("aria-expanded") !== "true");
+  });
+  chapterNavLinks.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setChapterMenuOpen(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (!chapterNav.contains(event.target)) setChapterMenuOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && chapterMenuToggle.getAttribute("aria-expanded") === "true") {
+      setChapterMenuOpen(false);
+      chapterMenuToggle.focus();
+    }
+  });
+
   function openEnvelope() {
     if (isOpening) return;
     isOpening = true;
@@ -455,6 +479,7 @@ Percayalah sedikit lebih banyak pada dirimu sendiri. Ada banyak hal baik yang ma
     trackAudio.pause();
     letterStage.hidden = true;
     chapterNav.hidden = true;
+    setChapterMenuOpen(false);
     btnMusic.hidden = true;
     envelopeBtn.classList.remove("is-opening");
     tapHint.style.opacity = "1";
@@ -530,6 +555,7 @@ Percayalah sedikit lebih banyak pada dirimu sendiri. Ada banyak hal baik yang ma
 
   btnCloseNote.addEventListener("click", closeNoteModal);
   btnNoteOk.addEventListener("click", closeNoteModal);
+  btnBackTop.addEventListener("click", scrollToTop);
   noteModal.addEventListener("click", (event) => {
     if (event.target === noteModal) closeNoteModal();
   });
@@ -885,6 +911,7 @@ Percayalah sedikit lebih banyak pada dirimu sendiri. Ada banyak hal baik yang ma
     const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
     scrollProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
     chapterNav.classList.toggle("is-scrolled", window.scrollY > 24);
+    btnBackTop.hidden = letterStage.hidden || window.scrollY < 480;
   }
   window.addEventListener("scroll", () => {
     if (scrollProgressRaf !== null) return;

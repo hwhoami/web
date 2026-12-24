@@ -9,6 +9,63 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 const letterStage = document.getElementById("letter-stage");
 const initializedCards = new WeakSet();
 
+function setupMagneticButtons() {
+  if (prefersReducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  document.querySelectorAll(".btn-primary, .heart-stamp-btn, .icon-btn").forEach((button) => {
+    button.classList.add("magnetic-button");
+    button.addEventListener("pointermove", (event) => {
+      const bounds = button.getBoundingClientRect();
+      const pointerX = event.clientX - bounds.left;
+      const pointerY = event.clientY - bounds.top;
+      const magneticOffset = (distanceFromCenter, availableSpace) =>
+        Math.sign(distanceFromCenter) * Math.min(Math.abs(distanceFromCenter) * 0.16, 7, Math.max(0, availableSpace - 2));
+      const offsetX = magneticOffset(
+        pointerX - bounds.width / 2,
+        pointerX >= bounds.width / 2 ? bounds.right - event.clientX : event.clientX - bounds.left
+      );
+      const offsetY = magneticOffset(
+        pointerY - bounds.height / 2,
+        pointerY >= bounds.height / 2 ? bounds.bottom - event.clientY : event.clientY - bounds.top
+      );
+      button.style.setProperty("--magnetic-x", `${offsetX}px`);
+      button.style.setProperty("--magnetic-y", `${offsetY}px`);
+    });
+
+    button.addEventListener("pointerleave", () => {
+      button.style.setProperty("--magnetic-x", "0px");
+      button.style.setProperty("--magnetic-y", "0px");
+    });
+  });
+}
+
+function setupCustomCursor() {
+  if (prefersReducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  const cursor = document.getElementById("custom-cursor");
+  document.body.classList.add("has-custom-cursor");
+
+  document.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+    cursor.classList.add("is-visible");
+  }, { passive: true });
+
+  document.addEventListener("pointerleave", () => cursor.classList.remove("is-visible"));
+  document.addEventListener("pointerdown", () => cursor.classList.add("is-clicking"));
+  document.addEventListener("pointerup", () => cursor.classList.remove("is-clicking"));
+  document.addEventListener("pointerover", (event) => {
+    if (event.target instanceof Element && event.target.closest("a, button, input[type='range']")) {
+      cursor.classList.add("is-hovering");
+    }
+  });
+  document.addEventListener("pointerout", (event) => {
+    if (!(event.relatedTarget instanceof Element) || !event.relatedTarget.closest("a, button, input[type='range']")) {
+      cursor.classList.remove("is-hovering");
+    }
+  });
+}
+
 if (!prefersReducedMotion) {
   const lenis = new Lenis({ smoothWheel: true, anchors: true });
   window.lenis = lenis;
@@ -110,6 +167,16 @@ function animateCards() {
     const delay = Array.from(card.parentElement.children).indexOf(card) * 0.11;
     let hasEntered = false;
 
+    card.classList.add("spotlight-card");
+    card.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty("--spotlight-x", `${event.clientX - bounds.left}px`);
+      card.style.setProperty("--spotlight-y", `${event.clientY - bounds.top}px`);
+      card.classList.add("is-spotlit");
+    });
+    card.addEventListener("pointerleave", () => card.classList.remove("is-spotlit"));
+
     inView(card, () => {
       if (hasEntered) return;
       hasEntered = true;
@@ -161,3 +228,5 @@ function setupScrollEffects() {
 const stageObserver = new MutationObserver(setupScrollEffects);
 stageObserver.observe(letterStage, { attributes: true, attributeFilter: ["hidden"] });
 setupScrollEffects();
+setupMagneticButtons();
+setupCustomCursor();

@@ -62,13 +62,28 @@
 
   <!-- Sticky Chapter Navigation (shown after envelope opens) -->
   <nav id="chapter-nav" class="chapter-nav" aria-label="Navigasi bagian surat" hidden>
-    <a href="#section-soundtrack">twin</a>
-    <a href="#section-letter">Surat</a>
-    <a href="#section-memories">Kenangan</a>
-    <a href="#section-open-when">Catatan</a>
-    <a href="#section-cake">Kue</a>
-    <a href="#section-lantern">Lampion</a>
+    <button id="btn-chapter-menu" class="chapter-nav-toggle" type="button" aria-expanded="false" aria-controls="chapter-nav-links">
+      <span>Menu</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6"></path>
+      </svg>
+    </button>
+    <div id="chapter-nav-links" class="chapter-nav-links">
+      <a href="#section-soundtrack">twin</a>
+      <a href="#section-letter">Surat</a>
+      <a href="#section-memories">Kenangan</a>
+      <a href="#section-open-when">Catatan</a>
+      <a href="#section-cake">Kue</a>
+      <a href="#section-lantern">Lampion</a>
+    </div>
   </nav>
+
+  <button id="btn-back-top" class="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"></path>
+      <path d="m5 12 7-7 7 7"></path>
+    </svg>
+  </button>
 
   <main class="page-wrapper">
     <!-- STAGE 1: ENVELOPE INTRO -->
@@ -520,6 +535,11 @@
       <p id="note-modal-body" class="note-body" tabindex="0" aria-label="Isi catatan kecil"></p>
       <button id="btn-note-ok" class="btn btn-primary" type="button">Peluk &amp; Simpan</button>
     </div>
+  </div>
+
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <span class="custom-cursor-ring"></span>
+    <span class="custom-cursor-dot"></span>
   </div>
 
   <script src="script.js"></script>
